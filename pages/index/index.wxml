@@ -1,0 +1,67 @@
+<!--pages/index/index.wxml-->
+<view class="container" style="height: {{windowHeight}}px;">
+  <!-- 游戏信息 -->
+  <view class="game-info" wx:if="{{gameState !== 'menu'}}">
+    <view class="info-item">
+      <text class="info-label">得分</text>
+      <text class="info-value">{{score}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">时间</text>
+      <text class="info-value">{{timeLeft}}s</text>
+    </view>
+  </view>
+
+  <!-- 游戏区域 -->
+  <view class="game-board" wx:if="{{gameState !== 'menu'}}">
+    <view class="game-board-inner" style="transform: translateY({{dropOffset}}px);">
+      <view class="row" wx:for="{{board}}" wx:key="*this" wx:for-item="row" wx:for-index="rowIndex">
+        <view 
+          class="block {{item.type}} {{item.pressed ? 'pressed' : ''}} col{{cols}}"
+          wx:for="{{row}}" 
+          wx:key="*this"
+          wx:for-index="colIndex"
+          wx:for-item="item"
+          data-row="{{rowIndex}}"
+          data-col="{{colIndex}}"
+          bindtouchstart="onBlockTap"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始菜单 -->
+  <view class="menu" wx:if="{{gameState === 'menu'}}">
+    <view class="mode-buttons">
+      <button class="mode-btn classic4" bindtap="startClassic4">经典模式</button>
+      <button class="mode-btn arcade4" bindtap="startArcade4">街机模式</button>
+      <button class="mode-btn zen" bindtap="startZen">禅模式</button>
+    </view>
+    <view class="rules">
+      <text class="rules-title">游戏规则</text>
+      <text class="rule-item">• 经典模式：30秒内尽可能多地点击黑块</text>
+      <text class="rule-item">• 街机模式：黑块不断下落，点到白块游戏结束</text>
+      <text class="rule-item">• 禅模式：30秒内无黑块下落，纯比手速</text>
+    </view>
+  </view>
+
+  <!-- 游戏结束弹窗 -->
+  <view class="modal" wx:if="{{gameState === 'over'}}">
+    <view class="modal-content">
+      <text class="modal-title">游戏结束</text>
+      <text class="modal-score">最终得分: {{score}}</text>
+      <text class="modal-mode" wx:if="{{gameMode === 'classic4'}}">经典模式</text>
+      <text class="modal-mode" wx:if="{{gameMode === 'arcade4'}}">街机模式</text>
+      <text class="modal-mode" wx:if="{{gameMode === 'zen'}}">禅模式</text>
+      <view class="modal-buttons">
+        <button class="modal-btn restart" bindtap="restartGame">再来一局</button>
+        <button class="modal-btn menu" bindtap="backToMenu">返回菜单</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer" wx:if="{{gameState === 'menu'}}">
+    <text class="footer-text">单机游戏 · 无需联网</text>
+  </view>
+</view>

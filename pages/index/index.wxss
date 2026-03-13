@@ -1,0 +1,332 @@
+/**pages/index/index.wxss**/
+.container {
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(255, 182, 193, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(221, 160, 221, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 192, 203, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 80% at 30% 80%, rgba(216, 191, 216, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 40% at 70% 20%, rgba(230, 190, 230, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #fef0f5 0%, #f5e6f0 25%, #f0e0f5 50%, #e8d5f0 75%, #f0e8f5 100%);
+  overflow: hidden;
+}
+
+/* 头部 */
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  display: block;
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #e94560;
+  text-shadow: 0 0 20rpx rgba(233, 69, 96, 0.5);
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #8b7b8b;
+}
+
+/* 游戏信息 - 悬浮在顶部，透明背景，姜黄色字体 */
+.game-info {
+  position: fixed;
+  top: 40rpx;
+  left: 40rpx;
+  right: 40rpx;
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx;
+  background: transparent;
+  z-index: 10;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-item:first-child {
+  text-align: left;
+}
+
+.info-item:last-child {
+  text-align: right;
+}
+
+.info-label {
+  display: block;
+  font-size: 24rpx;
+  color: #d4a574;
+  margin-bottom: 10rpx;
+}
+
+.info-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #d4a574;
+}
+
+/* 游戏区域 - 全屏，底部对齐，上面溢出隐藏，粉紫色水墨晕染背景 */
+.game-board {
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(255, 182, 193, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(221, 160, 221, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(255, 192, 203, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 80% at 30% 80%, rgba(216, 191, 216, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 40% at 70% 20%, rgba(230, 190, 230, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #fef0f5 0%, #f5e6f0 25%, #f0e0f5 50%, #e8d5f0 75%, #f0e8f5 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  position: relative;
+  gap: 2px;
+}
+
+.game-board-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  gap: 1px;
+}
+
+.block {
+  aspect-ratio: 9/16;
+  border-radius: 2px;
+  transition: all 0.1s ease;
+}
+
+.block.col3 {
+  width: 33.333%;
+  border-right: 1.5px solid #fff;
+  box-sizing: border-box;
+}
+
+.block.col3:last-child {
+  border-right: none;
+}
+
+.block.col4 {
+  width: 25%;
+  border-right: 1.5px solid #fff;
+  box-sizing: border-box;
+}
+
+.block.col4:last-child {
+  border-right: none;
+}
+
+.block.white {
+  background: transparent;
+}
+
+.block.black {
+  background: #1a1a2e;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.block.black.pressed {
+  background: #e94560;
+  transform: scale(0.95);
+}
+
+.block.white.pressed {
+  background: #ff6b6b;
+}
+
+.block.yellow {
+  background: #ffd700;
+  box-shadow: 0 4rpx 10rpx rgba(255, 215, 0, 0.3);
+}
+
+.block.yellow.pressed {
+  background: #ffed4a;
+}
+
+/* 菜单 */
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  margin-bottom: 60rpx;
+}
+
+.mode-btn {
+  width: 400rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.mode-btn::after {
+  border: none;
+}
+
+.mode-btn.classic4 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.mode-btn.arcade4 {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.mode-btn.zen {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.mode-btn:active {
+  transform: scale(0.95);
+}
+
+/* 规则说明 */
+.rules {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30rpx;
+  border-radius: 20rpx;
+  max-width: 500rpx;
+}
+
+.rules-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.rule-item {
+  display: block;
+  font-size: 24rpx;
+  color: #7a6a7a;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 60rpx;
+  border-radius: 30rpx;
+  text-align: center;
+  min-width: 400rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #e94560;
+  margin-bottom: 30rpx;
+}
+
+.modal-score {
+  display: block;
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.modal-mode {
+  display: block;
+  font-size: 28rpx;
+  color: #a0a0a0;
+  margin-bottom: 40rpx;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  width: 300rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.modal-btn.restart {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.modal-btn.menu {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 底部 */
+.footer {
+  position: fixed;
+  bottom: 40rpx;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #9a8a9a;
+}

@@ -1,0 +1,7 @@
+{
+  "description": "别踩白块游戏",
+  "rules": [{
+    "action": "allow",
+    "page": "*"
+  }]
+}
